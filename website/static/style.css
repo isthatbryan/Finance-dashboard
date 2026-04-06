@@ -1,0 +1,312 @@
+body{
+    margin-left: 2%;
+    margin-right: 2%;
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #020617, #0f0c29, #24243e);
+    color: white;
+}
+
+.welcome-log{
+    display: flex;
+    gap: 30%;
+}
+
+.welcome-div{
+    width: 60%;
+}
+
+.welcome-message{
+    margin-top: 1%;
+    width: 100%;
+    margin-bottom: 2%;
+}
+
+/* LOG BUTTON STYLING */
+.log-btn{
+    padding-top:5%;
+    padding-bottom: 5%;
+    width: 120%;
+    border-radius: 10px;
+    margin-top: 2%;
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+    transition: 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.log-btn:hover{
+    cursor: pointer;
+    background: rgba(139, 92, 246, 0.08);
+    border-color: #8b5cf6;
+}
+
+
+/* THE MODAL STYLING */
+.modal{
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    backdrop-filter: blur(5px);
+}
+
+.modal-content{
+    border: 1px solid grey;
+    margin: 10% auto;
+    padding: 20px;
+    width: 300px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #020617, #0f0c29, #24243e);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.label{
+    margin-bottom: 0;
+}
+
+input#title, input#amount{
+    width: 95%;
+    border-radius: 10px;
+    border: none;
+    padding: 1.5% 1.5% 1.5% 1.5%;
+}
+
+select.category{
+    width: 96%;
+    border-radius: 10px;
+    border: none;
+    padding: 1.5% 1.5% 1.5% 1.5%;
+}
+
+button#log, button#close-btn{
+    width: 96%;
+    margin-top: 4%;
+    border-radius: 10px;
+    padding-top: 2%;
+    padding-bottom: 2%;
+    border: 1px solid white;
+}
+
+button#log:hover, button#close-btn:hover{
+    background: rgba(139, 92, 246, 0.08);
+    border-color: #8b5cf6;
+    color: white;
+    cursor: pointer;
+}
+
+
+/* THE DASHBOARD ITSELF */
+.container{
+    display: flex;
+}
+
+.cards{
+    width: 75%;
+    padding: 1.5% 2.5% 2.5% 2%;
+    border-radius: 25px;
+    margin-top: 0%;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* BALANCE SECTION */
+
+.total-balance-text{
+    margin-bottom: 0%;
+    margin-top: 1%;
+    margin-left: 2%;
+}
+
+.total-balance{
+    font-size: 35px;
+    margin-top: 1%;
+    margin-bottom: 1%;
+    margin-left: 2%;
+}
+
+
+.transaction-list{
+    padding-top: 1%;
+    padding-bottom: 1%;
+    width: 15%;
+    border-radius: 10px;
+    margin-left: 2%;
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+    transition: 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.transaction-list:hover{
+    cursor: pointer;
+    background: rgba(139, 92, 246, 0.08);
+    border-color: #8b5cf6;
+}
+
+.modal-history {
+    display: none;
+    position: fixed;
+    z-index: 3;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(15px);
+    background: transparent;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-history.open {
+    display: flex;
+    display: block;
+}
+
+.modal-history-content {
+    width: 80%;
+    padding: 20px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #020617, #0f0c29, #24243e);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* THE TRANSACTION SECTION */
+.transaction{
+    display: flex;
+    margin-bottom: 1%;
+    margin-top: 1%;
+}
+
+.recent-transaction{
+    padding-left: 2%;
+    margin-bottom: 1%;
+}
+
+.recent-transaction-div{
+    padding-left: 9%;
+}
+
+.transaction-title{
+    width: 30%;
+    font-weight: 500;
+    font-size: 15px;
+}
+
+.transaction-date{
+    width: 25%;
+    font-size: 15px;
+    
+}
+
+.transaction-category{
+    width: 20%;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    text-align: center;
+    font-size: 15px;
+    background: rgba(139, 92, 246, 0.08);
+    border: 1px solid #8b5cf6;
+    border-radius: 15px;
+    
+}
+
+.transaction-amount{
+    width: 33%;
+    font-size: 15px;
+    text-align: center;
+}
+
+.hr{
+    width: 87%;
+    margin: -1%;
+}
+
+/* CHARTS SECTION */
+/* THE SECTION WITH CHARTS CARD */
+
+.charts-div{
+    margin-left: 2%;
+    width: 40%;
+}
+
+.spending-over-time{
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 1.5% 2.5% 2% 2%;
+    width: 80%;
+    border-radius: 25px;
+    margin-bottom: 4%;
+}
+
+.spending-over-time-title{
+    padding-left: 1.5%;
+    font-weight: bold;
+}
+
+.spending-by-category{
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 1.5% 2.5% 2% 2%;
+    width: 80%;
+    border-radius: 25px;
+}
+
+.spending-by-category-title{
+    padding-left: 1.5%;
+    font-weight: bold;
+}
+
+#categoryChart {
+    max-width: 100%;
+    max-height: 78%;
+    margin: 0;
+}
+
+#timeChart {
+    max-width: 100%;
+    max-height: 95%;
+    margin: auto;
+}
+
+/* THIRD SECTION INSIGHTS */
+.insights-div{
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 1% 2.5% 1% 2%;
+    border-radius: 25px;
+    margin-top: 1%;
+}
+
+.insight{
+    margin-bottom: 0.5%;
+    font-size: 15px;
+    display: inline;
+    font-size: 14px;
+    margin-left: 2%;
+}
+
+.insights-title{
+    margin-bottom: 0.1%;
+    margin-top: 0%;
+    font-weight: 500;
+    display: inline;
+}
+
+.insight-color{
+    color: #8b5cf6;
+    font-weight: 500;
+}
+
+.bullet{
+    font-size: 18px;
+}

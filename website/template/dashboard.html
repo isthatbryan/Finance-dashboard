@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="welcome-log">
+        <div class="welcome-div">
+            <h2 class="welcome-message">Welcome, {{ user.firstName }}</h2>
+        </div>
+        <div>
+            <button class="log-btn" id="log-btn" onclick="document.getElementById('modal').style.display='block'">Log Transaction</button>
+        </div>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <form action="/dashboard" method = "post">
+                <p class="label">Title</p>
+                <input type="text" name = "title" id="title" class="title">
+
+                <p class="label">Amount</p>
+                <input type="text" name="amount" id="amount" class="amount">
+
+                <p class="label">Category</p>
+                <select name="category" class="category">
+                    <option value="Food">Food</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Rent">Rent</option>
+                    <option value="Salary">Salary</option>
+                    <option value="Allowance">Allowance</option>
+                    <option value="Internet/Data">Internet/Data</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Miscellaneous">Miscellaneous</option>
+                </select>
+                <button class="submit-log" id="log">Save</button>
+            </form>
+            
+            <button class="close-btn" id="close-btn" onclick="document.getElementById('modal').style.display='none'">Close</button>
+        </div>
+    </div>
+    
+    <div class="container">
+        
+        <div class="cards">
+            <div class="total-balance-div">
+                <h3 class="total-balance-text">TOTAL BALANCE</h3>
+                <h2 class="total-balance">₦{{ "{:,.2f}".format(total_balance) }}</h2>
+
+                <button class="transaction-list" id="list-btn" onclick="document.getElementById('modal-history').style.display='block'">Full History</button>
+                <div class="modal-history" id="modal-history">
+                    <div class="modal-history-content" id="modal-history-content">
+                        {% for transaction in transactions %}
+                        <div class="transaction">
+                            <p class="transaction-title">{{ transaction.title }}</p>
+                            <p class="transaction-date">{{ transaction.date.strftime("%b %d, %Y") }}</p>
+                            <p class="transaction-category"> {{ transaction.category }}</p>
+                            <p class="transaction-amount"> ₦{{ "{:,.2f}".format(transaction.amount) }}</p>
+                        </div>
+                        <hr class="hr">
+                        {% endfor %}
+                    </div>
+                    <button class="close-list-btn" id="close-list-btn" onclick="document.getElementById('modal-history').style.display='none'">Close</button>
+                </div>
+                <hr>
+                <p class="recent-transaction">Recent Transaction</p>
+                <div class="recent-transaction-div">
+                   
+                    {% for transaction in recent_transactions %}
+                    <div class="transaction">
+                        <p class="transaction-title">{{ transaction.title }}</p>
+                        <p class="transaction-date">{{ transaction.date.strftime("%b %d, %Y") }}</p>
+                        <p class="transaction-category"> {{ transaction.category }}</p>
+                        <p class="transaction-amount"> ₦{{ "{:,.2f}".format(transaction.amount) }}</p>
+                    </div>
+                    <hr class="hr">
+                    {% endfor %}
+
+                </div>
+            </div>
+        </div>
+    
+        <div class="charts-div">
+            <div class="spending-over-time">
+                <p class="spending-over-time-title">Spending Over Time</p>
+                <canvas id="categoryChart"></canvas>
+            </div>
+
+            <div class="spending-by-category">
+                <p class="spending-by-category-title">Spending By Category</p>
+                <canvas id="timeChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="insights-div">
+        <p class="insights-title">Insights: </p>
+        <p class="insight"><span class="bullet">&#x2022;</span> You spent most on <span class="insight-color">{{ most_spent_category or "N/A" }}</span>. </p>
+        <p class="insight"><span class="bullet">&#x2022;</span> Your highest spending day was <span class="insight-color">{{ highest_spending_day or "N/A" }}</span>.</p> 
+        <p class="insight"><span class="bullet">&#x2022;</span> Your spending increased by <span class="insight-color">
+            {% if percentage_change > 0 %}
+            increased by {{ percentage_change }}%
+            {% elif percentage_change < 0 %}
+                decreased by {{ percentage_change|abs }}%
+            {% else %}
+                0%
+            {% endif %}
+        </span> compared to last week.</p>
+        </ul>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script>
+        const data = {{ categories | tojson | safe }};
+
+        const labels = Object.keys(data);
+        const values = Object.values(data);
+
+        const ctx = document.getElementById('categoryChart').getContext('2d');
+
+        new Chart(ctx, {
+            type: 'pie',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Expenses by Category',
+                    data: values,
+                    backgroundColor: [
+                        '#8B5CF6', 
+                        '#A78BFA',
+                        '#C4B5FD',
+                        '#6366F1', 
+                        '#818CF8', 
+                        '#22D3EE',
+                        '#34D399', 
+                        '#F472B6' 
+
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let value = context.raw;
+                                return context.label + ': ₦' + value.toLocaleString();
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+
+
+        
+
+    const timeData = {{ spending_by_date | tojson }};
+
+    const timeLabels = Object.keys(timeData);
+    const timeValues = Object.values(timeData);
+
+    const timeCtx = document.getElementById('timeChart').getContext('2d');
+
+    new Chart(timeCtx, {
+        type: 'line',
+        data: {
+            labels: timeLabels,
+            datasets: [{
+                label: 'Spending Over Time',
+                data: timeValues,
+                fill: true,
+                tension: 0.3,
+                borderColor: '#36A2EB',
+                backgroundColor: 'rgba(54, 162, 235, 0.2)'
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                x: {
+                    title: {
+                        display: true,
+                        text: 'Date'
+                    }
+                },
+                y: {
+                    title: {
+                        display: true,
+                        text: 'Amount Spent'
+                    },
+                    beginAtZero: true,
+                    ticks: {
+                        callback: function(value) {
+                            return '₦' + value.toLocaleString();
+                        }
+                    }
+                }
+            }
+        }
+    });
+    </script>
+</body>
+</html>

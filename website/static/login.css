@@ -1,0 +1,113 @@
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+}
+
+.login-container{
+    background: linear-gradient(135deg, #020617, #0f0c29, #24243e);
+    color: white;
+    padding: 1.7% 1% 2% 1%;
+    width: 39%;
+    border-radius: 45px;
+}
+
+.login-head{
+    text-align: center;
+}
+
+.label{
+    display: block;
+    font-size: 14px;
+    margin-bottom: 1%;
+    margin-left: 2%;
+}
+
+input#email{
+    display: block;
+    width: 94%;
+    margin-bottom: 3.5%;
+    padding: 2.5% 3% 2.5% 2%;
+    border-radius: 24px;
+    border: none;
+}
+
+input#password{
+    display: block;
+    width: 94%;
+    margin-bottom: 3.5%;
+    padding: 2.5% 3% 2.5% 2%;
+    border-radius: 24px;
+    border: none;
+}
+
+.forgot-password{
+    display: flex;
+    gap: 39%;
+    margin-bottom: 2%;
+    margin-left: 2%;
+}
+
+.signed-div, .forgot-div{
+    width: 50%;
+}
+
+.signed-in-box{
+    display: inline;
+}
+
+.signed-in{
+    display: inline;
+    font-size: 14px;
+}
+
+.forgot-password-link{
+    color: #8b5cf6;
+    text-decoration: none;
+    padding: 0;
+    font-size: 14px;
+}
+
+.forgot-password-link:hover{
+    text-decoration: underline;
+}
+
+.forgot-password-p{
+    padding: 0%;
+    margin: 0%;
+}
+
+button#login{
+    display: block;
+    width: 99%;
+    margin-bottom: 3%;
+    padding: 2.5% 0%;
+    border-radius: 24px;
+    border: none;
+    border: 1px solid white;
+    transition: 0.3s ease;
+}
+
+button#login:hover{
+    cursor: pointer;
+    background: rgba(139, 92, 246, 0.08);
+    border: 1px solid #8b5cf6;
+    color: white;
+}
+
+.create-account-text{
+    text-align: center;
+    font-size: 14px;
+}
+
+.create-account-link{
+    color: #8b5cf6;
+    text-decoration: none;
+}
+
+.create-account-link:hover{
+    text-decoration: underline;
+}

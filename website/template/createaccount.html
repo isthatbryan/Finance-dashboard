@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Create Account{% endblock %}
+{% block css %}<link rel="stylesheet" href="{{ url_for('static', filename='create.css') }}">{% endblock %}
+
+{% block content %}
+<div class="login-container">
+    <h2 class="login-head">Create Account</h2>
+    <form method="POST" action="{{ url_for('createaccount') }}">
+
+        <div class="name-input">
+            <div class="name-input-div">
+                <label for="firstName" class="name-label">First Name</label>
+                <input type="text" id="firstName" name="firstName" required placeholder="Enter your First Name">
+            </div>
+        
+
+            <div class="name-input-div">
+                <label for="lastName" class="name-label">Last Name</label>
+                <input type="text" id="lastName" name="lastName" required placeholder="Enter your Last Name">
+            </div>
+        </div>
+
+        <label for="email" class="label">Email</label>
+        <input type="email" id="email" name="email" required placeholder="Enter your Email">
+
+        <label for="password" class="label">Password</label>
+        <input type="password" id="password" name="password" required placeholder="Enter Password">
+
+        <button type="submit" id="create">Continue</button>
+        <p class="login-text">Have an account? <a href="{{ url_for('login')}}" class="login-link">Login</a></p>
+
+    </form>
+</div>
+{% endblock %}

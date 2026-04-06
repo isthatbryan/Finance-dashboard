@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Create Account{% endblock %}
+{% block css %}<link rel="stylesheet" href="{{ url_for('static', filename='create.css') }}">{% endblock %}
+
+{% block content %}
+<div class="login-container">
+    <h2 class="login-head">Create Account</h2>
+    <form method="POST" action="{{ url_for('create') }}">
+
+        <div class="name-input">
+            <div class="name-input-div">
+                <label for="bank" class="name-label">Bank</label>
+                <input type="text" id="bank" name="bank" required placeholder="Enter your Bank">
+            </div>
+        
+
+            <div class="name-input-div">
+                <label for="accountNumber" class="name-label">Account Number</label>
+                <input type="text" id="accountNumber" name="accountNumber" required placeholder="Enter your Account Number">
+            </div>
+        </div>
+
+        <label for="cardType" class="label">Account Type</label>
+        <select id="cardType" name="cardType">
+            <option value="Visa">Visa</option>
+            <option value="Mastercard">Mastercard</option>
+            <option value="Verve">Verve</option>
+            <option value="American Express">American Express (Amex)</option>
+            <option value="Discover">Discover</option>
+            <option value="UnionPay">UnionPay</option>
+        </select>
+
+        <button type="submit" id="create">Create Account</button>
+        <p class="login-text">Have an account? <a href="{{ url_for('login')}}" class="login-link">Login</a></p>
+
+    </form>
+</div>
+{% endblock %}
